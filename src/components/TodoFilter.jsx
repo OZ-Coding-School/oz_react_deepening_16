@@ -1,4 +1,9 @@
-const TodoFilter = ({ filter, onFilterChange }) => {
+import { memo } from 'react';
+import { useSelector } from 'react-redux';
+
+const TodoFilter = memo(({ onFilterChange }) => {
+    const filter = useSelector((state) => state.filter);
+
     return (
         <div className="my-5 p-2.5 bg-gray-100 rounded">
             <span className="mr-2">필터: </span>
@@ -28,6 +33,6 @@ const TodoFilter = ({ filter, onFilterChange }) => {
             </button>
         </div>
     );
-};
+});
 
 export default TodoFilter;

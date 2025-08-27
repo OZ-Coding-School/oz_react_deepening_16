@@ -1,7 +1,7 @@
 import './App.css';
 import Todo from './components/Todo';
 
-function App() {
+const App = () => {
     return (
         <div className="app">
             <div className="text-center my-5">
@@ -10,6 +10,6 @@ function App() {
             <Todo />
         </div>
     );
-}
+};
 
 export default App;

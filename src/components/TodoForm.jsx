@@ -1,23 +1,42 @@
-import { useState } from 'react';
+import { memo, useCallback, useRef } from 'react';
+import { useDispatch } from 'react-redux';
+import { todosSlice } from '../redux/redux';
 
-const TodoForm = ({ onAdd }) => {
-    const [text, setText] = useState('');
+const TodoForm = memo(() => {
+    const dispatch = useDispatch();
+    const generateId = () => Math.floor(Math.random() * 10000);
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
+    const ref = useRef(null);
 
-        if (!text.trim()) return;
+    const handleAdd = useCallback(
+        (text) => {
+            const newTodo = {
+                id: generateId(),
+                text,
+                completed: false,
+                createdAt: Number(new Date()),
+            };
 
-        onAdd(text);
-        setText('');
-    };
+            dispatch(todosSlice.actions.addTodos(newTodo));
+        },
+        [dispatch],
+    );
 
+    const handleSubmit = useCallback(
+        (e) => {
+            e.preventDefault();
+
+            const inputValue = ref.current?.value.trim() || '';
+            ref.current.value = '';
+            handleAdd(inputValue);
+        },
+        [handleAdd],
+    );
     return (
         <form onSubmit={handleSubmit} className="flex mb-5">
             <input
+                ref={ref}
                 type="text"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
                 placeholder="새로운 할 일을 입력하세요"
                 className="flex-1 p-2.5 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
@@ -29,6 +48,6 @@ const TodoForm = ({ onAdd }) => {
             </button>
         </form>
     );
-};
+});
 
 export default TodoForm;
